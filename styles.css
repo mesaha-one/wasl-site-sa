@@ -132,8 +132,7 @@ body.nav-open .nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07
 }
 .hero h1{color:#fff;max-width:16ch}
 .hero .lede{color:rgba(255,255,255,.76);font-size:1.05rem;max-width:52ch}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
-.micro{margin:0;color:rgba(255,255,255,.5);font-size:.8rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px.micro{margin:0;color:rgba(255,255,255,.5);font-size:.8rem}
 
 /* cv demo — كارت سيفي حقيقي مبني بالـCSS بالكامل */
 .cv-demo{
