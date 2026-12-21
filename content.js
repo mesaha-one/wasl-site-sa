@@ -69,7 +69,7 @@ const I18N_EN = {
   "hero.cta1": "Send your CV on WhatsApp",
   "hero.cta2": "See packages",
   "hero.jobs": "Jobs",
-  "hero.micro": "Built for Saudi and UAE hiring · delivery within [TURNAROUND]",
+  "hero.micro": "Built for Gulf markets · delivery the same day",
   "demo.label": "What the software actually reads",
   "hero.strip1": "Arabic and English CVs",
   "hero.strip2": "Word and PDF files",
