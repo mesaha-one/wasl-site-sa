@@ -5,7 +5,7 @@
 بيتبني على GitHub Pages زي ما هو.
 
 ```
-wasl-site/
+wasl-site-sa/
 ├── index.html            ← كل النصوص العربية هنا (الصفحة الأساسية)
 ├── 
 │   ├── content.js        ← الأرقام والتواصل + الترجمة الإنجليزية (ابدأ من هنا)
@@ -80,10 +80,10 @@ wasl-site/
 
 ## 4) النشر على GitHub Pages
 
-1. اعمل repository جديد (مثلاً `wasl-site`).
-2. ارفع محتويات فولدر `wasl-site` (مش الفولدر نفسه) على الـ `main`.
+1. اعمل repository جديد (مثلاً `wasl-site-sa`).
+2. ارفع محتويات فولدر `wasl-site-sa` (مش الفولدر نفسه) على الـ `main`.
 3. Settings → Pages → Source: Deploy from a branch → `main` / root → Save.
-4. بعد دقيقة الصفحة بتبقى على `https://<user>.github.io/wasl-site/`.
+4. بعد دقيقة الصفحة بتبقى على `https://<user>.github.io/wasl-site-sa/`.
 5. الدومين الخاص: Settings → Pages → Custom domain، وبعدها CNAME عند مزود الدومين.
 
 ## 5) اللي متأكد منه واللي لأ

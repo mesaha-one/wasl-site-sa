@@ -140,7 +140,7 @@ code{font-family:var(--mono);font-size:.85em;background:rgba(14,30,63,.06);paddi
           <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
           <li>اسم التوكن: أي اسم، مثلاً <code>wasl-jobs</code>.</li>
           <li>مدة الصلاحية: اختار <code>90 days</code> أو <code>Custom</code> — بعدها بيتوقف لوحده وده أأمن.</li>
-          <li>تحت <strong>Repository access</strong>: اختار <code>Only select repositories</code> ← <code>wasl-site</code>.</li>
+          <li>تحت <strong>Repository access</strong>: اختار <code>Only select repositories</code> ← <code>wasl-site-sa</code>.</li>
           <li>تحت <strong>Permissions</strong> ← <strong>Repository permissions</strong>: دوّر على <code>Contents</code> وحددها <code>Read and write</code>.</li>
           <li>دوس <strong>Generate token</strong> وانسخ التوكن فورًا (بيظهر مرة واحدة بس).</li>
           <li>ارجع هنا، الصقه في الخانة فوق، ودوس «حفظ واتصال».</li>
@@ -243,7 +243,7 @@ code{font-family:var(--mono);font-size:.85em;background:rgba(14,30,63,.06);paddi
      إعدادات الريبو — لو غيّرت اسم المستخدم أو الريبو على GitHub،
      عدّل السطرين دول بس.
      ============================================================ */
-  var REPO = { owner: 'mesaha-one', repo: 'wasl-site', branch: 'main', path: 'data/jobs.json' };
+  var REPO = { owner: 'mesaha-one', repo: 'wasl-site-sa', branch: 'main', path: 'data/jobs.json' };
   var PUBLIC_PAGE = 'jobs.html';
   var TOKEN_KEY = 'wasl-admin-token';
 
@@ -286,8 +286,8 @@ code{font-family:var(--mono);font-size:.85em;background:rgba(14,30,63,.06);paddi
   function explain(status, payload) {
     var msg = payload && payload.message ? String(payload.message) : '';
     if (status === 401) return 'التوكن مرفوض. اتأكد إنك نسخته كامل، وإنه لسه ما انتهاش، وإنه من نفس الحساب اللي عنده الريبو.';
-    if (status === 403) return 'التوكن مش عنده صلاحية الكتابة على الملف. ارجع للتوكن على GitHub واتأكد إن Contents = Read and write، وإن الريبو wasl-site متضاف في Only select repositories.';
-    if (status === 404) return 'مش لاقيين الريبو أو الملف. اتأكد إن التوكن متاح له على الريبو wasl-site، وإن اسم المستخدم في الإعدادات صح.';
+    if (status === 403) return 'التوكن مش عنده صلاحية الكتابة على الملف. ارجع للتوكن على GitHub واتأكد إن Contents = Read and write، وإن الريبو wasl-site-sa متضاف في Only select repositories.';
+    if (status === 404) return 'مش لاقيين الريبو أو الملف. اتأكد إن التوكن متاح له على الريبو wasl-site-sa، وإن اسم المستخدم في الإعدادات صح.';
     if (status === 409) return 'الملف اتغير من مكان تاني في نفس اللحظة. دوس «تحديث» وجرب تحفظ تاني.';
     if (status === 422) return 'GitHub رفض البيانات المرسلة. جرب تقصّر النص أو تشيل رموز غريبة وجرب تاني.';
     if (status === 429) return 'بعتنالك طلبات كتير في وقت قصير. استنى دقيقة وجرب تاني.';
