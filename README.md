@@ -1,4 +1,4 @@
-# Marktex — موقع الخدمة (Landing page)
+# Wasl Recruitment — موقع الخدمة (Landing page)
 
 موقع ستاتيك بالكامل: HTML + CSS + JS، من غير أي مكتبات ولا سيرفر ولا خطوط خارجية.
 **الموقع عربي أول (RTL)**: الصفحة نفسها مكتوبة بالعربي، والإنجليزي تبديل اختياري من زرار `English` في الهيدر.
@@ -23,7 +23,7 @@ marktex-site/
 | المفتاح | تحط فيه إيه | مثال |
 |---|---|---|
 | `WHATSAPP` | رقم الشركة بالصيغة الدولية، أرقام بس | `966500000000` |
-| `EMAIL` | إيميل الشركة | `hello@marktex.com` |
+| `EMAIL` | إيميل الشركة | `hello@example.com` |
 | `LINKEDIN_URL` | لينك صفحة لينكدإن | `https://linkedin.com/company/...` |
 | `FORM_URL` | لينك فورم Tally بالعربي (Share → Copy link) | `https://tally.so/r/abc123` |
 | `FORM_URL_EN` | نسخة إنجليزية من الفورم (اختياري) | `https://tally.so/r/def456` |
@@ -31,7 +31,7 @@ marktex-site/
 | `REPLY_TIME` | مدة الرد، **من غير** كلمة "خلال" | `minutes of your request` |
 | `REVISIONS_1/2/3` | عدد التعديلات المجانية في كل باقة | `2` |
 | `CV_VERSIONS` | عدد النسخ في باقة الخليج | `3` |
-| `COMPANY_LEGAL_NAME` | الاسم القانوني زي السجل | `Marktex LLC` |
+| `COMPANY_LEGAL_NAME` | الاسم القانوني زي السجل | `Wasl Recruitment LLC` |
 | `DATA_POLICY` | سطر سياسة الخصوصية | `We delete your file 30 days after delivery.` |
 
 أي خانة تقدر تكتبها نص واحد، أو نسخة لكل لغة: `TURNAROUND: { en: "48 hours", ar: "48 ساعة" }`.
@@ -100,7 +100,7 @@ marktex-site/
 - رقم واتساب وإيميل الشركة، والاسم القانوني.
 - جملة سياسة الخصوصية (`DATA_POLICY`).
 - جملة "سير عملاء حقيقيين مش بنستخدمها في الإعلانات" — دي سياسة الشركة، لازم يتأكد إنها صح.
-- إن ماركتكس مش شركة توظيف (دي مكتوبة في الفوتر وفي قسم "What we don't promise") — لو الوضع مختلف لازم تتغير.
+- إن وصل للتوظيف مش شركة توظيف (دي مكتوبة في الفوتر وفي قسم "What we don't promise") — لو الوضع مختلف لازم تتغير.
 
 ## 6) تفاصيل تقنية
 

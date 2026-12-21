@@ -1,5 +1,5 @@
 /* =====================================================================
-   MARKTEX — behaviour
+   WASL — behaviour
    - fills every [TOKEN] from CONFIG in assets/content.js
    - EN / AR switch (RTL)
    - request flow: hosted Tally form when FORM_URL is set,
@@ -12,7 +12,7 @@
   var CFG = (typeof CONFIG !== 'undefined') ? CONFIG : {};
   var EN = (typeof I18N_EN !== 'undefined') ? I18N_EN : {};
   var lang = 'ar';
-  try { lang = localStorage.getItem('marktex-lang') || 'ar'; } catch (e) {}
+  try { lang = localStorage.getItem('wasl-lang') || 'ar'; } catch (e) {}
   var titleBase = document.title;
   var descEl = document.querySelector('meta[name="description"]');
   var descBase = descEl ? descEl.getAttribute('content') : '';
@@ -100,7 +100,7 @@
     document.title = (lang === 'en' && EN['meta.title']) ? EN['meta.title'] : titleBase;
     if (descEl) descEl.setAttribute('content', (lang === 'en' && EN['meta.desc']) ? EN['meta.desc'] : descBase);
 
-    try { localStorage.setItem('marktex-lang', lang); } catch (e) {}
+    try { localStorage.setItem('wasl-lang', lang); } catch (e) {}
 
     fillCountries();
     renderSample();
@@ -145,8 +145,8 @@
     var heroWa = $('[data-hero-wa]');
     if (heroWa) {
       var heroMsg = lang === 'ar'
-        ? 'مرحبًا ماركتكس، عايز أعدّل سيرتي الذاتية.'
-        : 'Hi Marktex, I would like a CV check.';
+        ? 'مرحبًا وصل للتوظيف، عايز أعدّل سيرتي الذاتية.'
+        : 'Hi Wasl, I would like a CV check.';
       heroWa.setAttribute('href', waLink(heroMsg) || '#request');
     }
   }
@@ -185,8 +185,8 @@
     var hostWa = $('#hostedWa');
     if (hostWa) {
       var msg = lang === 'ar'
-        ? 'مرحبًا ماركتكس، عايز أعدّل سيرتي الذاتية.'
-        : 'Hi Marktex, I would like a CV check.';
+        ? 'مرحبًا وصل للتوظيف، عايز أعدّل سيرتي الذاتية.'
+        : 'Hi Wasl, I would like a CV check.';
       var link = waLink(msg);
       if (link) { hostWa.setAttribute('href', link); hostWa.hidden = false; }
       else { hostWa.hidden = true; }
@@ -313,7 +313,7 @@
 
   function buildMessage() {
     var L = {
-      head: lang === 'ar' ? 'طلب تعديل سيرة ذاتية — ماركتكس' : 'CV editing request — Marktex',
+      head: lang === 'ar' ? 'طلب تعديل سيرة ذاتية — وصل للتوظيف' : 'CV editing request — Wasl Recruitment',
       name: lang === 'ar' ? 'الاسم' : 'Name',
       wa: lang === 'ar' ? 'واتساب' : 'WhatsApp',
       email: lang === 'ar' ? 'الإيميل' : 'Email',
@@ -357,7 +357,7 @@
     updateSummary();
     resultText.value = message;
     var wa = waLink(message);
-    var mail = mailLink(lang === 'ar' ? 'طلب تعديل سيرة ذاتية — ماركتكس' : 'CV editing request — Marktex', message);
+    var mail = mailLink(lang === 'ar' ? 'طلب تعديل سيرة ذاتية — وصل للتوظيف' : 'CV editing request — Wasl Recruitment', message);
     var sendWa = $('#sendWa'), sendMail = $('#sendMail');
     if (sendWa) { if (wa) { sendWa.setAttribute('href', wa); sendWa.hidden = false; } else { sendWa.hidden = true; } }
     if (sendMail) { if (mail) { sendMail.setAttribute('href', mail); sendMail.hidden = false; } else { sendMail.hidden = true; } }

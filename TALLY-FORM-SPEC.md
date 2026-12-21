@@ -1,4 +1,4 @@
-# سبيك فورم Tally — Marktex
+# سبيك فورم Tally — Wasl Recruitment
 
 الهدف: فورم واحد بيجمع كل حاجة محتاجها قبل ما تبدأ شغل، من غير سيرفر ولا كود.
 الوقت المتوقع: 5–10 دقايق على tally.so.
@@ -11,7 +11,7 @@
 
 1. ادخل tally.so → اعمل حساب بـ إيميل الشركة.
 2. New form → Blank form.
-3. سمّي الفورم: **Marktex — CV request**.
+3. سمّي الفورم: **Wasl Recruitment — CV request**.
 4. ضيف الحقول من الجدول تحت (نفس الترتيب).
 5. في Settings: خلّي "Require login" مقفول، وفعّل "Show progress bar" لو حابب.
 6. صفحة الشكر (Thank you page): اكتب — "Got it. We'll message you on WhatsApp within [REPLY_TIME]. Send your CV file here if you didn't attach it: [WHATSAPP]".
@@ -54,7 +54,7 @@
 **نسخة تلقائية في Google Sheet** (أنصح بيها جدًا):
 1. افتح الفورم → **Integrations** → **Google Sheets**.
 2. Connect → اختار حساب Google بتاع الشركة.
-3. Create new sheet → اسمّه `Marktex — requests`.
+3. Create new sheet → اسمّه `Wasl Recruitment — requests`.
 4. من ساعتها كل رد جديد بيتضاف كصف جديد لوحده، والملفات بتتحفظ في Tally واللينك بيبقى في الصف.
 
 **الصلاحيات:** خلي الشيت خاص (Private) وشير مع المحرر اللي بيشتغل على السير الذاتية بس، مش مع أي حد تاني.

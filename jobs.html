@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الوظائف المتاحة في السعودية — ماركتكس</title>
+<title>الوظائف المتاحة في السعودية — وصل للتوظيف</title>
 <meta name="description" content="وظائف متاحة في السعودية: المسمى الوظيفي، الشركة، المدينة، المتطلبات، وطريقة التقديم. بننشر الوظائف الجديدة أول بأول.">
-<meta name="theme-color" content="#0A1526">
-<meta property="og:title" content="الوظائف المتاحة في السعودية — ماركتكس">
+<meta name="theme-color" content="#0E1D3E">
+<meta property="og:title" content="الوظائف المتاحة في السعودية — وصل للتوظيف">
 <meta property="og:description" content="وظائف متاحة في السعودية: المسمى الوظيفي، الشركة، المدينة، المتطلبات، وطريقة التقديم.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1526'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23E9B44C' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/brand/wasl-favicon.png">
 <link rel="stylesheet" href="styles.css?v=20261216-01">
 <style>
 /* ---------- jobs page ---------- */
 .jobs-hero{
   background:
-    radial-gradient(900px 420px at 84% -20%,rgba(233,180,76,.18),transparent 62%),
+    radial-gradient(900px 420px at 84% -20%,rgba(21,120,74,.18),transparent 62%),
     radial-gradient(700px 380px at 4% 0%,rgba(60,110,190,.20),transparent 60%),
     var(--ink);
   color:#fff;padding:40px 0 44px;
@@ -96,8 +96,8 @@
 <header class="site-header" id="header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span class="brand-name">Marktex</span>
+      <span class="brand-mark" aria-hidden="true"><img src="assets/brand/wasl-mark.png" alt="" width="26" height="26"></span>
+      <span class="brand-name" data-i18n="brand.name">وصل للتوظيف</span>
     </a>
     <nav class="nav" id="nav">
       <a href="index.html#service" data-i18n="nav.service">الخدمة</a>
@@ -165,7 +165,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="foot-brand">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Marktex</span></a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/wasl-mark.png" alt="" width="24" height="24"></span><span class="brand-name" data-i18n="brand.name">وصل للتوظيف</span></a>
       <p data-i18n="foot.tag">تعديل سير ذاتية متوافق مع أنظمة التتبع، لسوق الخليج.</p>
     </div>
     <nav class="foot-col">
@@ -182,12 +182,12 @@
     </div>
     <div class="foot-col">
       <h4 data-i18n="foot.legal">بيانات</h4>
-      <p data-i18n="foot.disclaimerShort">ماركتكس خدمة تعديل سير ذاتية مستقلة، ومش شركة توظيف.</p>
+      <p data-i18n="foot.disclaimerShort">وصل للتوظيف خدمة تعديل سير ذاتية مستقلة، ومش شركة توظيف.</p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p data-i18n="foot.disclaimer">ماركتكس خدمة تعديل سير ذاتية مستقلة. إحنا مش شركة توظيف، ومش بنقدّم طلبات باسمك، ومش بنوعد بمقابلة أو عرض عمل.</p>
-    <p data-i18n="foot.rights">© 2026 ماركتكس. كل الحقوق محفوظة.</p>
+    <p data-i18n="foot.disclaimer">وصل للتوظيف خدمة تعديل سير ذاتية مستقلة. إحنا مش شركة توظيف، ومش بنقدّم طلبات باسمك، ومش بنوعد بمقابلة أو عرض عمل.</p>
+    <p data-i18n="foot.rights">© 2026 وصل للتوظيف. كل الحقوق محفوظة.</p>
   </div>
 </footer>
 
@@ -196,14 +196,15 @@
 (function () {
   'use strict';
 
-  var LS_LANG = 'marktex-lang';
+  var LS_LANG = 'wasl-lang';
   var AR_TITLE = document.title;
   var AR_DESC = (document.querySelector('meta[name="description"]') || {}).content || '';
   var lang = 'ar';
   try { lang = localStorage.getItem(LS_LANG) || 'ar'; } catch (e) {}
 
   var EN = {
-    'meta.title': 'Jobs in Saudi Arabia — Marktex',
+    'meta.title': 'Jobs in Saudi Arabia — Wasl Recruitment',
+    'brand.name': 'Wasl Recruitment',
     'meta.desc': 'Open jobs in Saudi Arabia: job title, company, city, requirements and how to apply. New roles are posted here as they come in.',
     'nav.service': 'Service',
     'nav.how': 'How it works',
@@ -228,9 +229,9 @@
     'foot.contact': 'Contact',
     'foot.legal': 'Legal',
     'foot.wa': 'WhatsApp',
-    'foot.disclaimerShort': 'Marktex is an independent CV editing service, not a recruitment agency.',
-    'foot.disclaimer': 'Marktex is an independent CV editing service. We are not a recruitment agency, we do not submit applications in your name, and we do not promise an interview or a job offer.',
-    'foot.rights': '© 2026 Marktex. All rights reserved.'
+    'foot.disclaimerShort': 'Wasl Recruitment is an independent CV editing service, not a recruitment agency.',
+    'foot.disclaimer': 'Wasl Recruitment is an independent CV editing service. We are not a recruitment agency, we do not submit applications in your name, and we do not promise an interview or a job offer.',
+    'foot.rights': '© 2026 Wasl Recruitment. All rights reserved.'
   };
 
   var L = {
@@ -393,7 +394,7 @@
     var foot = el('div', 'job-foot');
     foot.appendChild(el('p', 'job-date', field(job, 'added') ? (txt('added') + ' ' + fmtDate(field(job, 'added'))) : ''));
     var wa = el('a', 'job-apply job-apply--plain', lang === 'en' ? 'Ask about this job' : 'استفسر عن الوظيفة');
-    wa.href = waLink((lang === 'en' ? 'Hi Marktex, I have a question about the job: ' : 'مرحبا ماركتكس، عندي سؤال عن وظيفة: ') + (field(job, 'title') || ''));
+    wa.href = waLink((lang === 'en' ? 'Hi Wasl, I have a question about the job: ' : 'مرحبا وصل للتوظيف، عندي سؤال عن وظيفة: ') + (field(job, 'title') || ''));
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
     foot.appendChild(wa);
@@ -472,7 +473,7 @@
 
   function syncLinks() {
     var emptyWa = $('#emptyWa');
-    if (emptyWa) emptyWa.href = waLink(lang === 'ar' ? 'مرحبا ماركتكس، عايز أبعت سيرتي' : 'Hi Marktex, I would like to send my CV');
+    if (emptyWa) emptyWa.href = waLink(lang === 'ar' ? 'مرحبا وصل للتوظيف، عايز أبعت سيرتي' : 'Hi Wasl, I would like to send my CV');
     var footWa = $('#footWa');
     if (footWa) { footWa.href = waLink(); footWa.target = '_blank'; footWa.rel = 'noopener noreferrer'; }
   }

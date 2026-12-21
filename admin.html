@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة إدارة الوظائف — ماركتكس</title>
+<title>لوحة إدارة الوظائف — وصل للتوظيف</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0A1526">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1526'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23E9B44C' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E1D3E">
+<link rel="icon" href="assets/brand/wasl-favicon.png">
 <link rel="stylesheet" href="styles.css">
 <style>
 .admin-body{background:var(--paper)}
@@ -38,7 +38,7 @@
 .pill{font-size:.72rem;font-weight:700;border-radius:999px;padding:.28em .7em;border:1px solid transparent;letter-spacing:.02em}
 .pill--ok{background:rgba(30,142,98,.1);color:#17734f;border-color:rgba(30,142,98,.35)}
 .pill--off{background:rgba(180,70,58,.08);color:#9c3a30;border-color:rgba(180,70,58,.3)}
-.pill--wait{background:rgba(233,180,76,.16);color:#8a6512;border-color:rgba(233,180,76,.45)}
+.pill--wait{background:rgba(21,120,74,.16);color:#0F5C38;border-color:rgba(21,120,74,.45)}
 
 .field{display:grid;gap:6px;margin-bottom:14px}
 .field label{font-size:.86rem;font-weight:650}
@@ -47,7 +47,7 @@
   font:inherit;font-size:.94rem;color:var(--text);background:var(--white);
   border:1.5px solid var(--line-2);border-radius:10px;padding:.62em .8em;width:100%;
 }
-.field input:focus,.field textarea:focus{outline:2px solid rgba(233,180,76,.55);outline-offset:1px;border-color:var(--accent)}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(21,120,74,.55);outline-offset:1px;border-color:var(--accent)}
 .field textarea{min-height:96px;resize:vertical;line-height:1.55}
 .field .note{color:var(--muted);font-size:.78rem;margin:0}
 .field .err{color:var(--bad);font-size:.8rem;margin:0;font-weight:600}
@@ -66,7 +66,7 @@
 }
 .msg--ok{background:rgba(30,142,98,.08);border-color:rgba(30,142,98,.35);color:#146a48}
 .msg--bad{background:rgba(180,70,58,.07);border-color:rgba(180,70,58,.35);color:#8f3429}
-.msg--info{background:rgba(10,21,38,.05);border-color:rgba(10,21,38,.14);color:var(--text)}
+.msg--info{background:rgba(14,29,62,.05);border-color:rgba(14,29,62,.14);color:var(--text)}
 .msg a{color:inherit;font-weight:700}
 
 .admin-list{display:grid;gap:12px;margin-top:6px}
@@ -84,14 +84,14 @@
 .steps li{margin-bottom:6px}
 details summary{cursor:pointer;font-size:.88rem;font-weight:650;margin-top:6px}
 details .inner{margin-top:10px;font-size:.86rem;color:var(--muted);line-height:1.6}
-code{font-family:var(--mono);font-size:.85em;background:rgba(10,21,38,.06);padding:.15em .35em;border-radius:5px;word-break:break-all}
+code{font-family:var(--mono);font-size:.85em;background:rgba(14,29,62,.06);padding:.15em .35em;border-radius:5px;word-break:break-all}
 </style>
 </head>
 <body class="admin-body">
 
 <header class="admin-top">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Marktex</span></a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/wasl-mark.png" alt="" width="24" height="24"></span><span class="brand-name">وصل للتوظيف</span></a>
     <span class="tag">لوحة الإدارة</span>
     <span class="spacer"></span>
     <a class="link" href="jobs.html" target="_blank" rel="noopener">صفحة الوظائف العامة ↗</a>
@@ -138,7 +138,7 @@ code{font-family:var(--mono);font-size:.85em;background:rgba(10,21,38,.06);paddi
       <div class="inner">
         <ol class="steps">
           <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
-          <li>اسم التوكن: أي اسم، مثلاً <code>marktex-jobs</code>.</li>
+          <li>اسم التوكن: أي اسم، مثلاً <code>wasl-jobs</code>.</li>
           <li>مدة الصلاحية: اختار <code>90 days</code> أو <code>Custom</code> — بعدها بيتوقف لوحده وده أأمن.</li>
           <li>تحت <strong>Repository access</strong>: اختار <code>Only select repositories</code> ← <code>marktex-site</code>.</li>
           <li>تحت <strong>Permissions</strong> ← <strong>Repository permissions</strong>: دوّر على <code>Contents</code> وحددها <code>Read and write</code>.</li>
@@ -245,7 +245,7 @@ code{font-family:var(--mono);font-size:.85em;background:rgba(10,21,38,.06);paddi
      ============================================================ */
   var REPO = { owner: 'mesaha-one', repo: 'marktex-site', branch: 'main', path: 'data/jobs.json' };
   var PUBLIC_PAGE = 'jobs.html';
-  var TOKEN_KEY = 'marktex-admin-token';
+  var TOKEN_KEY = 'wasl-admin-token';
 
   var API = 'https://api.github.com/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path;
   var API_REPO = 'https://api.github.com/repos/' + REPO.owner + '/' + REPO.repo;

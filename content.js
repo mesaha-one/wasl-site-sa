@@ -1,5 +1,5 @@
 /* =====================================================================
-   MARKTEX — الملف ده هو المكان الوحيد اللي تعدّل فيه
+   WASL — الملف ده هو المكان الوحيد اللي تعدّل فيه
    كل رقم أو اسم أو رقم تواصل في الموقع بيتقرأ من هنا.
    أي خانة سايبها "" هتظهر في الموقع بشكل واضح [TOKEN] بلون أصفر
    عشان تفتكر إنها لسه محتاجة تعبئة. لما تحط القيمة، الشكل ده بيروح لوحده.
@@ -54,8 +54,9 @@ const CONFIG = {
    ===================================================================== */
 
 const I18N_EN = {
-  "meta.title": "Marktex — ATS CV editing for Gulf job markets",
-  "meta.desc": "Marktex rebuilds your CV in a clean, ATS-readable format and aligns it with the job you want. Arabic and English, Word and PDF, for Saudi Arabia and the UAE.",
+  "meta.title": "Wasl Recruitment — ATS CV editing for Gulf job markets",
+  "meta.desc": "Wasl Recruitment rebuilds your CV in a clean, ATS-readable format and aligns it with the job you want. Arabic and English, Word and PDF, for Saudi Arabia and the UAE.",
+  "brand.name": "Wasl Recruitment",
   "nav.service": "Service",
   "nav.how": "How it works",
   "nav.packages": "Packages",
@@ -64,7 +65,7 @@ const I18N_EN = {
   "nav.cta": "Get a free CV check",
   "hero.badge": "ATS CV editing for Gulf job markets",
   "hero.title": "Your CV has to pass the software before a recruiter ever sees it.",
-  "hero.sub": "Marktex rebuilds your CV in a clean, ATS-readable format and lines it up with the job you're applying for. Edited by a human, delivered as Word and PDF, in Arabic or English.",
+  "hero.sub": "Wasl Recruitment rebuilds your CV in a clean, ATS-readable format and lines it up with the job you're applying for. Edited by a human, delivered as Word and PDF, in Arabic or English.",
   "hero.cta1": "Send your CV on WhatsApp",
   "hero.cta2": "See packages",
   "hero.micro": "Built for Saudi and UAE hiring · delivery within [TURNAROUND] · we are not a recruitment agency",
@@ -129,7 +130,7 @@ const I18N_EN = {
   "no.3t": "Experience you don't have",
   "no.3d": "We rewrite and reframe what you actually did. We won't invent a job, a title or a number.",
   "no.4t": "Applying for you",
-  "no.4d": "Marktex is a CV editing service, not a recruiter or a visa agent. You send the applications.",
+  "no.4d": "Wasl Recruitment is a CV editing service, not a recruiter or a visa agent. You send the applications.",
   "faq.kicker": "FAQ",
   "faq.title": "Questions that come up.",
   "faq.q1": "What is an ATS?",
@@ -202,8 +203,8 @@ const I18N_EN = {
   "foot.li": "LinkedIn",
   "foot.legal": "Legal",
   "foot.legalName": "Registered name: [COMPANY_LEGAL_NAME]",
-  "foot.disclaimer": "Marktex is an independent CV editing service. We are not a recruitment agency, we don't submit applications for you, and we don't promise interviews or job offers.",
-  "foot.rights": "© 2026 Marktex. All rights reserved.",
+  "foot.disclaimer": "Wasl Recruitment is an independent CV editing service. We are not a recruitment agency, we don't submit applications for you, and we don't promise interviews or job offers.",
+  "foot.rights": "© 2026 Wasl Recruitment. All rights reserved.",
   "req.namePh": "Your name as it appears on the CV",
   "req.waPh": "05x xxx xxxx",
   "req.emailPh": "name@example.com",
