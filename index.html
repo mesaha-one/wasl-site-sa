@@ -52,7 +52,7 @@
         <a class="btn btn-primary" href="#request" data-hero-wa data-i18n="hero.cta1">ابعت سيرتك على واتساب</a>
         <a class="btn btn-ghost" href="#packages" data-i18n="hero.cta2">شوف الباقات</a>
       </div>
-      <p class="micro" data-i18n="hero.micro">مصمم لسوق السعودية والإمارات · التسليم خلال [TURNAROUND] · إحنا مش شركة توظيف</p>
+      <p class="micro" data-i18n="hero.micro">مصمم لسوق السعودية والإمارات · التسليم خلال [TURNAROUND]</p>
     </div>
 
     <div class="cv-demo" aria-hidden="true">
@@ -173,7 +173,7 @@
           <li data-i18n="p1.f1">تصميم بعمود واحد آمن للقراءة الآلية</li>
           <li data-i18n="p1.f2">عناوين وتواريخ بصيغة موحدة</li>
           <li data-i18n="p1.f3">ملفات Word و PDF</li>
-          <li data-i18n="p1.f4">تعديلات مجانية: [REVISIONS_1]</li>
+          <li data-i18n="p1.f4" data-if="REVISIONS_1">تعديلات مجانية: [REVISIONS_1]</li>
           <li data-i18n="p1.f5">بالعربي أو الإنجليزي</li>
         </ul>
         <button class="btn btn-outline btn-block pick" type="button" data-pick="1" data-i18n="p.cta">اختار الباقة</button>
@@ -188,7 +188,7 @@
           <li data-i18n="p2.f2">توافق الكلمات المفتاحية مع إعلان وظيفة واحد</li>
           <li data-i18n="p2.f3">إعادة كتابة الملخص والنقاط</li>
           <li data-i18n="p2.f4">خطاب تقديم بنفس الصيغة</li>
-          <li data-i18n="p2.f5">تعديلات مجانية: [REVISIONS_2]</li>
+          <li data-i18n="p2.f5" data-if="REVISIONS_2">تعديلات مجانية: [REVISIONS_2]</li>
         </ul>
         <button class="btn btn-primary btn-block pick" type="button" data-pick="2" data-i18n="p.cta">اختار الباقة</button>
       </article>
@@ -198,10 +198,10 @@
         <p class="plan-desc" data-i18n="p3.desc">لبحث نشط على أكتر من وظيفة في نفس الوقت.</p>
         <ul class="plan-list">
           <li data-i18n="p3.f1">كل حاجة في الباقة الثانية</li>
-          <li data-i18n="p3.f2">عدد النسخ: [CV_VERSIONS] نسخة لأدوار مختلفة</li>
+          <li data-i18n="p3.f2" data-if="CV_VERSIONS">عدد النسخ: [CV_VERSIONS] نسخة لأدوار مختلفة</li>
           <li data-i18n="p3.f3">إعادة كتابة بروفايل لينكدإن</li>
           <li data-i18n="p3.f4">تسليم بأولوية</li>
-          <li data-i18n="p3.f5">تعديلات مجانية: [REVISIONS_3]</li>
+          <li data-i18n="p3.f5" data-if="REVISIONS_3">تعديلات مجانية: [REVISIONS_3]</li>
         </ul>
         <button class="btn btn-outline btn-block pick" type="button" data-pick="3" data-i18n="p.cta">اختار الباقة</button>
       </article>
@@ -230,7 +230,7 @@
       </div>
       <div class="dark-card">
         <h3 data-i18n="no.4t">تقديم على الوظائف بدالك</h3>
-        <p data-i18n="no.4d">وصل للتوظيف خدمة تعديل سير ذاتية، مش شركة توظيف ولا وسيط تأشيرات. إنت اللي بتقدّم.</p>
+        <p data-i18n="no.4d">وصل للتوظيف خدمة تعديل سير ذاتية. إنت اللي بتقدّم.</p>
       </div>
     </div>
   </div>
@@ -407,16 +407,16 @@
     <div class="foot-col">
       <h4 data-i18n="foot.contact">تواصل</h4>
       <a id="footWa" href="#" data-i18n="foot.wa">واتساب [WHATSAPP]</a>
-      <a id="footMail" href="#" data-i18n="foot.mail">[EMAIL]</a>
-      <a id="footIn" href="#" data-i18n="foot.li">لينكدإن</a>
+      <a id="footMail" href="#" data-i18n="foot.mail" data-if="EMAIL">[EMAIL]</a>
+      <a id="footIn" href="#" data-i18n="foot.li" data-if="LINKEDIN_URL">لينكدإن</a>
     </div>
-    <div class="foot-col">
+    <div class="foot-col" data-if="COMPANY_LEGAL_NAME">
       <h4 data-i18n="foot.legal">بيانات</h4>
       <p data-i18n="foot.legalName">الاسم القانوني: [COMPANY_LEGAL_NAME]</p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p data-i18n="foot.disclaimer">وصل للتوظيف خدمة تعديل سير ذاتية مستقلة. إحنا مش شركة توظيف، ومش بنقدّم طلبات باسمك، ومش بنوعد بمقابلة أو عرض عمل.</p>
+    <p data-i18n="foot.disclaimer">وصل للتوظيف خدمة تعديل سير ذاتية مستقلة. مش بنقدّم طلبات باسمك، ومش بنوعد بمقابلة أو عرض عمل.</p>
     <p data-i18n="foot.rights">© 2026 وصل للتوظيف. كل الحقوق محفوظة.</p>
   </div>
 </footer>

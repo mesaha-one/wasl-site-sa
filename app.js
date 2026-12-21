@@ -47,6 +47,8 @@
 
     nodes.forEach(function (node) {
       var text = node.nodeValue;
+      var parent = node.parentNode;
+      var dropped = false;
       var frag = document.createDocumentFragment();
       var last = 0, m;
       PH_ALL.lastIndex = 0;
@@ -54,20 +56,50 @@
         if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
         var token = m[1];
         var value = cfg(token);
-        var span = document.createElement('span');
         if (value) {
+          var span = document.createElement('span');
           span.className = 'ph-filled';
           span.textContent = value;
+          frag.appendChild(span);
         } else {
-          span.className = 'ph';
-          span.textContent = '[' + token + ']';
-          span.title = 'Placeholder: fill ' + token + ' in assets/content.js';
+          // empty value: drop the token so no [BRACKETS] reach the visitor
+          dropped = true;
         }
-        frag.appendChild(span);
         last = m.index + m[0].length;
       }
       if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
       if (node.parentNode) node.parentNode.replaceChild(frag, node);
+      if (dropped) tidyText(parent);
+    });
+  }
+
+  /* An empty value must not leave a gap where it used to be: collapse the
+     doubled spaces, drop a dangling separator and trim the edges. */
+  function tidyText(el) {
+    if (!el || !el.querySelectorAll) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      node.nodeValue = node.nodeValue
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/ +([،.:؛,])/g, '$1')
+        .replace(/[ \t]*·[ \t]*$/, '');
+    });
+    var first = el.firstChild;
+    if (first && first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^[ \t]+/, '');
+    var lastEl = el.lastChild;
+    if (lastEl && lastEl.nodeType === 3) lastEl.nodeValue = lastEl.nodeValue.replace(/[ \t]+$/, '');
+  }
+
+  /* Elements that are only useful when their value is filled: hidden while
+     the value is empty, back on the page the moment it is filled in. */
+  function applyEmptyRules() {
+    $$('[data-if]').forEach(function (el) {
+      var toks = (el.getAttribute('data-if') || '').split(/\s+/).filter(Boolean);
+      var filled = toks.some(function (t) { return cfg(t) !== ''; });
+      if (filled) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
     });
   }
 
@@ -107,6 +139,7 @@
     renderHeroDoc();
     renderPlanNames();
     fillPlaceholders(document.body);
+    applyEmptyRules();
     setupLinks();
     renderHosted();
     if (!firstRun) updateSummary();

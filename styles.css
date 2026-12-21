@@ -469,6 +469,7 @@ html[lang="ar"] .parse-out{direction:ltr;text-align:left}
   .plan-featured{transform:translateY(-8px)}
   .req-grid{grid-template-columns:1.35fr .65fr;gap:24px}
   .footer-inner{grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:32px}
+  .footer-inner:has([data-if="COMPANY_LEGAL_NAME"][hidden]){grid-template-columns:1.6fr 1fr 1.2fr}
   .footer-bottom{flex-direction:row;justify-content:space-between;display:flex;gap:20px}
 }
 
