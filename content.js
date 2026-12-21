@@ -68,6 +68,7 @@ const I18N_EN = {
   "hero.sub": "Wasl Recruitment rebuilds your CV in a clean, ATS-readable format and lines it up with the job you're applying for. Edited by a human, delivered as Word and PDF, in Arabic or English.",
   "hero.cta1": "Send your CV on WhatsApp",
   "hero.cta2": "See packages",
+  "hero.jobs": "Jobs",
   "hero.micro": "Built for Saudi and UAE hiring · delivery within [TURNAROUND]",
   "demo.label": "What the software actually reads",
   "hero.strip1": "Arabic and English CVs",
