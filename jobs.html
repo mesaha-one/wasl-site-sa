@@ -143,14 +143,19 @@
 
     <div class="jobs-state" id="jobsEmpty" hidden>
       <h3 data-i18n="jobs.emptyTitle">مفيش وظائف متاحة دلوقتي</h3>
-      <p data-i18n="jobs.emptyBody">بننشر الوظائف هنا أول ما توصلنا. ابعت سيرتك على واتساب وهنكلمك أول ما تنزل وظيفة مناسبة لمجالك.</p>
-      <a class="btn btn-primary" id="emptyWa" href="#" data-i18n="jobs.emptyCta">ابعت سيرتك على واتساب</a>
+      <p data-i18n="jobs.emptyBody">بننشر الوظائف هنا أول ما توصلنا. ابعت سيرتك على إيميل التقديم تحت، وهنكلمك أول ما تنزل وظيفة مناسبة لمجالك.</p>
     </div>
 
     <div class="jobs-state" id="jobsError" hidden>
       <h3 data-i18n="jobs.errorTitle">مش قادرين نحمّل الوظائف دلوقتي</h3>
       <p data-i18n="jobs.errorBody">يا إما النت قطع عندك، يا إما الصفحة بتحمّل. جرّب تحديث الصفحة، ولو المشكلة كملت كلمنا على واتساب.</p>
       <button class="btn btn-outline" id="retryBtn" type="button" data-i18n="jobs.retry">جرّب تاني</button>
+    </div>
+
+    <div class="jobs-state" id="jobsApply">
+      <h3 data-i18n="jobs.applyTitle">التقديم على الوظائف</h3>
+      <p data-i18n="jobs.applyBody">ابعت سيرتك على الإيميل ده، واكتب اسم الوظيفة في عنوان الرسالة.</p>
+      <p class="job-desc" id="jobsApplyMails"></p>
     </div>
 
     <div class="jobs-cta">
@@ -217,8 +222,9 @@
     'jobs.sub': 'Every job here lists the title, company, city, requirements and how to apply, so you know exactly what you are applying for. Newest first.',
     'jobs.head': 'Posted jobs',
     'jobs.emptyTitle': 'No open jobs right now',
-    'jobs.emptyBody': 'We post jobs here as soon as they reach us. Send your CV on WhatsApp and we will call you when a role in your field opens up.',
-    'jobs.emptyCta': 'Send your CV on WhatsApp',
+    'jobs.emptyBody': 'We post jobs here as soon as they reach us. Email your CV and we will call you when a role in your field opens up.',
+    'jobs.applyTitle': 'Apply for a job',
+    'jobs.applyBody': 'Email your CV and put the job title in the subject line.',
     'jobs.errorTitle': 'We could not load the jobs right now',
     'jobs.errorBody': 'Either your connection dropped or the page is still loading. Try refreshing, and message us on WhatsApp if it keeps happening.',
     'jobs.retry': 'Try again',
@@ -284,8 +290,30 @@
   function waLink(text) {
     var num = '';
     try { if (typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP) num = digits(CONFIG.WHATSAPP); } catch (e) {}
-    if (!num) num = '201154061706';
+    if (!num) return '';
     return 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  /* إيميل التقديم على الوظائف — المكان الوحيد في الموقع اللي بيستخدم CONFIG.EMAIL */
+  function applyMails() {
+    var out = [];
+    try {
+      if (typeof CONFIG !== 'undefined' && CONFIG.EMAIL) {
+        var v = String(CONFIG.EMAIL).trim();
+        if (v) out.push(v);
+      }
+    } catch (e) {}
+    return out;
+  }
+  /* سطر فيه إيميلات التقديم كروابط mailto */
+  function mailsNode(cls) {
+    var p = el('p', cls || 'job-desc');
+    applyMails().forEach(function (m, i) {
+      if (i) p.appendChild(document.createTextNode(lang === 'en' ? ' or ' : ' أو '));
+      var a = el('a', null, m);
+      a.href = 'mailto:' + m;
+      p.appendChild(a);
+    });
+    return p;
   }
   function fmtDate(value) {
     if (!value) return '';
@@ -385,19 +413,26 @@
         applyBlock.appendChild(plain);
       }
     } else {
-      var none = el('p', 'job-desc');
-      none.textContent = lang === 'en' ? 'Contact us on WhatsApp to apply.' : 'كلمنا على واتساب للتقديم.';
-      applyBlock.appendChild(none);
+      if (applyMails().length) {
+        applyBlock.appendChild(mailsNode('job-desc'));
+      } else {
+        var none = el('p', 'job-desc');
+        none.textContent = lang === 'en' ? 'Contact us on WhatsApp to apply.' : 'كلمنا على واتساب للتقديم.';
+        applyBlock.appendChild(none);
+      }
     }
     card.appendChild(applyBlock);
 
     var foot = el('div', 'job-foot');
     foot.appendChild(el('p', 'job-date', field(job, 'added') ? (txt('added') + ' ' + fmtDate(field(job, 'added'))) : ''));
-    var wa = el('a', 'job-apply job-apply--plain', lang === 'en' ? 'Ask about this job' : 'استفسر عن الوظيفة');
-    wa.href = waLink((lang === 'en' ? 'Hi Wasl, I have a question about the job: ' : 'مرحبا وصل للتوظيف، عندي سؤال عن وظيفة: ') + (field(job, 'title') || ''));
-    wa.target = '_blank';
-    wa.rel = 'noopener noreferrer';
-    foot.appendChild(wa);
+    var ask = waLink((lang === 'en' ? 'Hi Wasl, I have a question about the job: ' : 'مرحبا وصل للتوظيف، عندي سؤال عن وظيفة: ') + (field(job, 'title') || ''));
+    if (ask) {
+      var wa = el('a', 'job-apply job-apply--plain', lang === 'en' ? 'Ask about this job' : 'استفسر عن الوظيفة');
+      wa.href = ask;
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      foot.appendChild(wa);
+    }
     card.appendChild(foot);
 
     return card;
@@ -472,10 +507,22 @@
   }
 
   function syncLinks() {
-    var emptyWa = $('#emptyWa');
-    if (emptyWa) emptyWa.href = waLink(lang === 'ar' ? 'مرحبا وصل للتوظيف، عايز أبعت سيرتي' : 'Hi Wasl, I would like to send my CV');
+    var applyBox = $('#jobsApply');
+    var applyMailsEl = $('#jobsApplyMails');
+    if (applyBox && applyMailsEl) {
+      applyMailsEl.textContent = '';
+      if (applyMails().length) {
+        applyBox.hidden = false;
+        var fresh = mailsNode('job-desc');
+        while (fresh.firstChild) applyMailsEl.appendChild(fresh.firstChild);
+      } else { applyBox.hidden = true; }
+    }
     var footWa = $('#footWa');
-    if (footWa) { footWa.href = waLink(); footWa.target = '_blank'; footWa.rel = 'noopener noreferrer'; }
+    if (footWa) {
+      var fw = waLink();
+      if (fw) { footWa.hidden = false; footWa.href = fw; footWa.target = '_blank'; footWa.rel = 'noopener noreferrer'; }
+      else { footWa.hidden = true; }
+    }
   }
 
   /* ---------- chrome ---------- */

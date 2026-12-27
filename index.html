@@ -341,7 +341,7 @@
         <div class="field">
           <label for="f-cv" data-i18n="req.cv">الصق نص سيرتك (اختياري)</label>
           <textarea id="f-cv" name="cv" rows="6" placeholder="تقدر تلزق النص هنا وتوفر خطوة، أو تبعت الملف على واتساب بعد كده." data-i18n-ph="req.cvPh"></textarea>
-          <p class="hint" data-i18n="req.cvNote">الصفحة دي مش بترفع ملفات. ملف السيرة بيتبعت على واتساب أو إيميل بعد إرسال الرسالة، والنص اللي بتلزقه مجرد بداية.</p>
+          <p class="hint" data-i18n="req.cvNote">الصفحة دي مش بترفع ملفات. ملف السيرة بيتبعت على واتساب بعد إرسال الرسالة، والنص اللي بتلزقه مجرد بداية.</p>
         </div>
 
         <div class="field">
@@ -371,14 +371,12 @@
 
     <div class="result" id="result" hidden>
       <h3 data-i18n="req.ready">رسالتك جاهزة</h3>
-      <p class="result-lead" data-i18n="req.readyLead">ابعتها على واتساب أو بالإيميل، وبعدها ارفق ملف السيرة في نفس المكان. كل اللي كتبته موجود في الرسالة.</p>
+      <p class="result-lead" data-i18n="req.readyLead">ابعتها على واتساب، وبعدها ارفق ملف السيرة في نفس المكان. كل اللي كتبته موجود في الرسالة.</p>
       <textarea id="resultText" class="result-text" rows="10" readonly></textarea>
       <div class="result-actions">
         <a class="btn btn-primary" id="sendWa" href="#" data-i18n="req.sendWa">افتح واتساب</a>
-        <a class="btn btn-outline" id="sendMail" href="#" data-i18n="req.sendMail">ابعت بالإيميل</a>
         <button class="btn btn-quiet" id="copyBtn" type="button" data-i18n="req.copyBtn">انسخ الرسالة</button>
       </div>
-      <p class="form-error" id="notReady" hidden data-i18n="req.notready">الفورم لسه مش موصول: رقم واتساب الشركة محتاج يتكتب مكان [WHATSAPP]. رسالتك جاهزة تحت، تقدر تنسخها.</p>
       <ol class="after-steps">
         <li data-i18n="req.next1">ابعت الرسالة، وبعدها ارفق ملف السيرة في نفس المحادثة.</li>
         <li data-i18n="req.next2">بنأكد النطاق معاك.</li>
@@ -407,8 +405,7 @@
     </nav>
     <div class="foot-col">
       <h4 data-i18n="foot.contact">تواصل</h4>
-      <a id="footWa" href="#" data-i18n="foot.wa">واتساب [WHATSAPP]</a>
-      <a id="footMail" href="#" data-i18n="foot.mail" data-if="EMAIL">[EMAIL]</a>
+      <a id="footWa" href="#" data-i18n="foot.wa" data-if="WHATSAPP">واتساب [WHATSAPP]</a>
       <a id="footIn" href="#" data-i18n="foot.li" data-if="LINKEDIN_URL">لينكدإن</a>
     </div>
     <div class="foot-col" data-if="COMPANY_LEGAL_NAME">

@@ -12,9 +12,9 @@ const CONFIG = {
   /* ---- التواصل ---------------------------------------------------- */
   // رقم واتساب الشركة بالصيغة الدولية، أرقام بس، من غير + ولا مسافات
   // مثال: "9665XXXXXXXX" أو "9715XXXXXXXX"
-  WHATSAPP: "+201154061706",
-  // إيميل الشركة
-  EMAIL: "",
+  WHATSAPP: "",
+  // إيميل التقديم على الوظائف بس (بيظهر في صفحة الوظائف، مش في الفوتر ولا بيانات التواصل)
+  EMAIL: "careergate1.ksa@gmail.com",
   // صفحة لينكدإن الشركة (رابط كامل)
   LINKEDIN_URL: "",
 
@@ -175,7 +175,7 @@ const I18N_EN = {
   "req.l3": "Both",
   "req.ad": "Job ad link or text (optional)",
   "req.cv": "Paste your CV text (optional)",
-  "req.cvNote": "This page can't upload files. Your CV file goes on WhatsApp or by email right after you send the message, and the pasted text is only a head start.",
+  "req.cvNote": "This page can't upload files. Your CV file goes on WhatsApp right after you send the message, and the pasted text is only a head start.",
   "req.notes": "Anything else? (optional)",
   "req.ccLabel": "Country code",
   "req.errPhone": "That number looks incomplete. Write it without the country code, e.g. 05x xxx xxxx.",
@@ -190,17 +190,14 @@ const I18N_EN = {
   "req.next2": "We confirm the scope with you.",
   "req.next3": "Delivery within [TURNAROUND] of confirming the request.",
   "req.ready": "Your message is ready",
-  "req.readyLead": "Send it on WhatsApp or by email, then attach your CV file in the same place. Everything you typed is already in the message.",
+  "req.readyLead": "Send it on WhatsApp, then attach your CV file in the same place. Everything you typed is already in the message.",
   "req.sendWa": "Open WhatsApp",
-  "req.sendMail": "Send by email",
   "req.copyBtn": "Copy message",
-  "req.notready": "This form isn't connected yet: the company WhatsApp number and email are still placeholders. Your message is ready above, copy it and send it from your own account.",
   "req.back": "Edit the request",
   "foot.tag": "ATS-friendly CV editing for Gulf job markets.",
   "foot.service": "Service",
   "foot.contact": "Contact",
   "foot.wa": "WhatsApp [WHATSAPP]",
-  "foot.mail": "[EMAIL]",
   "foot.li": "LinkedIn",
   "foot.legal": "Legal",
   "foot.legalName": "Registered name: [COMPANY_LEGAL_NAME]",
