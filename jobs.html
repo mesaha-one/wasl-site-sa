@@ -101,8 +101,6 @@
 .apply-form .field input[type=file]::file-selector-button:hover{border-color:var(--ink)}
 .apply-form .field input[type=file]:invalid{border-color:var(--line-2)}
 .apply-form .btn-block{margin-top:6px}
-.apply-fallback{margin:10px 0 0;font-size:.85rem}
-.apply-fallback a{color:var(--accent-deep);font-weight:650}
 
 .nav a[aria-current="page"]{color:#fff}
 
@@ -215,9 +213,8 @@
             <textarea id="ap-msg" name="message" rows="3" placeholder="أي شي تحب تقوله عن خبرتك أو عن الوظيفة" data-i18n-ph="jobs.fMsgPh"></textarea>
           </div>
 
-          <button class="btn btn-primary btn-block" type="submit" data-i18n="jobs.submit">افتح جيميل برسالتك جاهزة</button>
+          <a class="btn btn-primary btn-block" id="applyOpen" href="#" target="_blank" rel="noopener" data-i18n="jobs.submit">افتح جيميل برسالتك جاهزة</a>
           <p class="hint" data-i18n="jobs.formNote">بعد ما تفتح الرسالة، ارفق سيرتك قبل الإرسال.</p>
-          <p class="apply-fallback" id="applyFallback" hidden><a id="applyFallbackLink" href="#" target="_blank" rel="noopener" data-i18n="jobs.fallback">جيميل ما فتح؟ اضغط هنا.</a></p>
         </form>
       </div>
     </div>
@@ -302,7 +299,6 @@
     'jobs.fMsgPh': 'Anything you want us to know about your experience',
     'jobs.submit': 'Open Gmail with my message',
     'jobs.formNote': 'Once the message opens, attach your CV before sending.',
-    'jobs.fallback': 'If Gmail did not open, tap here.',
     'jobs.errorTitle': 'We could not load the jobs right now',
     'jobs.errorBody': 'Either your connection dropped or the page is still loading. Try refreshing, and message us on WhatsApp if it keeps happening.',
     'jobs.retry': 'Try again',
@@ -614,21 +610,20 @@
   function setupApplyForm() {
     var form = $('#applyForm');
     var block = $('#applyBlock');
-    if (!form || !block) return;
+    var open = $('#applyOpen');
+    if (!form || !block || !open) return;
     var mails = applyMails();
     if (!mails.length) { block.hidden = true; return; }
     block.hidden = false;
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+    function val(name) {
+      var input = form.querySelector('[name="' + name + '"]');
+      return input && input.value ? String(input.value).trim() : '';
+    }
 
-      function val(name) {
-        var input = form.querySelector('[name="' + name + '"]');
-        return input && input.value ? String(input.value).trim() : '';
-      }
-      var role = val('role');
+    function buildUrl() {
       var isEn = lang === 'en';
+      var role = val('role');
       var subject = role || (isEn ? 'Job application — Wasl Recruitment' : 'طلب توظيف — وصل للتوظيف');
       var lines = [isEn ? 'Job application — Wasl Recruitment' : 'طلب توظيف — وصل للتوظيف', ''];
       lines.push((isEn ? 'Name: ' : 'الاسم: ') + val('name'));
@@ -637,19 +632,21 @@
       lines.push((isEn ? 'Role: ' : 'الوظيفة: ') + role);
       var note = val('message');
       if (note) lines.push((isEn ? 'Note: ' : 'ملاحظة: ') + note);
-
-      var url = 'https://mail.google.com/mail/?view=cm&fs=1'
+      return 'https://mail.google.com/mail/?view=cm&fs=1'
         + '&to=' + encodeURIComponent(mails[0])
         + '&su=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(lines.join('\n'));
+    }
 
-      var fallback = $('#applyFallback');
-      var link = $('#applyFallbackLink');
-      if (link) link.href = url;
-      var win = window.open(url, '_blank', 'noopener');
-      if (!win && fallback) fallback.hidden = false;
-      else if (fallback) fallback.hidden = true;
+    function refresh() { open.href = buildUrl(); }
+
+    form.addEventListener('input', refresh);
+    form.addEventListener('submit', function (e) { e.preventDefault(); refresh(); });
+    open.addEventListener('click', function (e) {
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      open.href = buildUrl();
     });
+    refresh();
   }
 
   /* ---------- chrome ---------- */
