@@ -78,6 +78,38 @@
 .jobs-cta strong{color:#fff}
 .jobs-cta .btn{flex:0 0 auto}
 
+/* ---------- apply form ---------- */
+.jobs-apply{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:26px 22px;box-shadow:var(--shadow);max-width:860px;
+}
+.jobs-apply h3{margin:0 0 8px;font-size:1.1rem}
+.jobs-apply > p{margin:0 0 12px;color:var(--muted);max-width:62ch}
+.jobs-apply .job-desc{margin:0 0 18px;color:var(--text)}
+.apply-block{margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.apply-h{margin:0 0 6px;font-size:1rem}
+.apply-lead{margin:0 0 16px;color:var(--muted);font-size:.9rem;max-width:62ch}
+.apply-form{margin:0}
+.apply-form .field input[type=file]{
+  padding:9px 12px;background:#FDFCF9;cursor:pointer;font-size:.9rem;
+}
+.apply-form .field input[type=file]::file-selector-button{
+  font:inherit;font-size:.85rem;font-weight:650;margin-inline-end:10px;
+  padding:.5em .9em;border-radius:8px;border:1px solid var(--line-2);
+  background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.apply-form .field input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+.apply-form .field input[type=file]:invalid{border-color:var(--line-2)}
+.apply-form .btn-block{margin-top:6px}
+.apply-sent{
+  background:#EFF7F2;border:1px solid var(--accent-deep);border-radius:12px;
+  padding:14px 16px;margin:0 0 16px;
+}
+.apply-sent p{margin:0 0 4px}
+.apply-sent p:first-child{font-weight:650}
+.apply-sent p:last-child{margin:0;color:var(--muted);font-size:.9rem}
+.hp-field{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
 .nav a[aria-current="page"]{color:#fff}
 
 @media (min-width:760px){
@@ -152,10 +184,68 @@
       <button class="btn btn-outline" id="retryBtn" type="button" data-i18n="jobs.retry">جرّب تاني</button>
     </div>
 
-    <div class="jobs-state" id="jobsApply">
+    <div class="jobs-apply" id="jobsApply">
       <h3 data-i18n="jobs.applyTitle">التقديم على الوظائف</h3>
-      <p data-i18n="jobs.applyBody">ابعت سيرتك على الإيميل ده، واكتب اسم الوظيفة في عنوان الرسالة.</p>
+      <p data-i18n="jobs.applyBody">التقديم على الوظائف بيكون بإرسال السيرة الذاتية على الإيميل الرسمي، واكتب اسم الوظيفة في عنوان الرسالة.</p>
       <p class="job-desc" id="jobsApplyMails"></p>
+
+      <div class="apply-block" id="applyBlock" hidden>
+        <h4 class="apply-h" data-i18n="jobs.formTitle">أو ارفع بياناتك وسيرتك من هنا</h4>
+        <p class="apply-lead" data-i18n="jobs.formLead">املأ البيانات وارفع السيرة، والطلب بيوصلنا على نفس الإيميل كرسالة، والسيرة مرفقة معاها.</p>
+
+        <div class="apply-sent" id="applySent" role="status" hidden>
+          <p data-i18n="jobs.sentTitle">وصل طلبك.</p>
+          <p data-i18n="jobs.sentBody">هنراجع السيرة ونتواصل معاك على الإيميل أو الواتساب أول ما تنزل وظيفة مناسبة.</p>
+        </div>
+
+        <form class="req-form apply-form" id="applyForm" method="POST" enctype="multipart/form-data" action="#">
+          <input type="hidden" name="_subject" value="طلب توظيف جديد من الموقع / New job application">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_next" value="">
+          <div class="hp-field" aria-hidden="true">
+            <label for="ap-hp">Leave this field empty</label>
+            <input id="ap-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ap-name" data-i18n="jobs.fName">الاسم الكامل</label>
+              <input id="ap-name" name="name" type="text" autocomplete="name" required placeholder="اسمك زي ما هو مكتوب في السيرة" data-i18n-ph="jobs.fNamePh">
+            </div>
+            <div class="field">
+              <label for="ap-email" data-i18n="jobs.fEmail">الإيميل</label>
+              <input id="ap-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ap-phone" data-i18n="jobs.fPhone">رقم الجوال أو واتساب</label>
+              <input id="ap-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05x xxx xxxx" data-i18n-ph="jobs.fPhonePh">
+            </div>
+            <div class="field">
+              <label for="ap-role" data-i18n="jobs.fRole">الوظيفة اللي بتقدم عليها</label>
+              <input id="ap-role" name="role" type="text" required placeholder="مثال Procurement Officer" data-i18n-ph="jobs.fRolePh">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ap-msg" data-i18n="jobs.fMsg">ملاحظة قصيرة (اختياري)</label>
+            <textarea id="ap-msg" name="message" rows="3" placeholder="أي حاجة تحب تقولها عن خبرتك أو عن الوظيفة" data-i18n-ph="jobs.fMsgPh"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ap-cv" data-i18n="jobs.fCv">السيرة الذاتية</label>
+            <input id="ap-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+            <p class="hint" data-i18n="jobs.fCvHint">PDF أو Word، وأقصى حجم 10 ميجا.</p>
+            <p class="form-error" id="cvError" hidden data-i18n="jobs.errSize">الملف أكبر من 10 ميجا. اضغط الملف أو ابعته على الإيميل.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="jobs.submit">ابعت الطلب بالسيرة</button>
+          <p class="hint" data-i18n="jobs.formNote">الطلب بيوصل على إيميل التقديم الرسمي، والسيرة مرفقة مع الرسالة.</p>
+        </form>
+      </div>
     </div>
 
     <div class="jobs-cta">
@@ -224,7 +314,25 @@
     'jobs.emptyTitle': 'No open jobs right now',
     'jobs.emptyBody': 'We post jobs here as soon as they reach us. Email your CV and we will call you when a role in your field opens up.',
     'jobs.applyTitle': 'Apply for a job',
-    'jobs.applyBody': 'Email your CV and put the job title in the subject line.',
+    'jobs.applyBody': 'Applications are by email: send your CV to our official address below, and put the job title in the subject line.',
+    'jobs.formTitle': 'Or apply through the form',
+    'jobs.formLead': 'Fill in your details and attach your CV. It reaches us as an email with your CV attached.',
+    'jobs.fName': 'Full name',
+    'jobs.fNamePh': 'Your name as it appears on your CV',
+    'jobs.fEmail': 'Email',
+    'jobs.fPhone': 'Mobile or WhatsApp',
+    'jobs.fPhonePh': '05x xxx xxxx',
+    'jobs.fRole': 'Role you are applying for',
+    'jobs.fRolePh': 'e.g. Procurement Officer',
+    'jobs.fMsg': 'Short note (optional)',
+    'jobs.fMsgPh': 'Anything you want us to know about your experience',
+    'jobs.fCv': 'Your CV',
+    'jobs.fCvHint': 'PDF or Word, up to 10 MB.',
+    'jobs.errSize': 'That file is over 10 MB. Compress it or email it to us instead.',
+    'jobs.submit': 'Send application',
+    'jobs.formNote': 'Your application lands in our official inbox, with your CV attached.',
+    'jobs.sentTitle': 'Application received.',
+    'jobs.sentBody': 'We will review your CV and contact you by email or WhatsApp when a matching role opens.',
     'jobs.errorTitle': 'We could not load the jobs right now',
     'jobs.errorBody': 'Either your connection dropped or the page is still loading. Try refreshing, and message us on WhatsApp if it keeps happening.',
     'jobs.retry': 'Try again',
@@ -497,6 +605,13 @@
       node.textContent = (lang === 'en' && EN[key]) ? EN[key] : base;
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (node) {
+      var key = node.getAttribute('data-i18n-ph');
+      if (!node.hasAttribute('data-ph-ar')) node.setAttribute('data-ph-ar', node.getAttribute('placeholder') || '');
+      var base = node.getAttribute('data-ph-ar');
+      node.setAttribute('placeholder', (lang === 'en' && EN[key]) ? EN[key] : base);
+    });
+
     document.title = lang === 'en' ? EN['meta.title'] : AR_TITLE;
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', lang === 'en' ? EN['meta.desc'] : AR_DESC);
@@ -525,6 +640,40 @@
     }
   }
 
+  /* ---------- apply form ---------- */
+  function setupApplyForm() {
+    var form = $('#applyForm');
+    var block = $('#applyBlock');
+    var sent = $('#applySent');
+    if (!form || !block) return;
+    var mails = applyMails();
+    if (!mails.length) { block.hidden = true; return; }
+
+    form.action = 'https://formsubmit.co/' + mails[0];
+    var next = form.querySelector('input[name="_next"]');
+    if (next) next.value = location.origin + location.pathname + '?sent=1';
+    block.hidden = false;
+
+    if (/[?&]sent=1(&|$)/.test(location.search)) {
+      form.hidden = true;
+      if (sent) sent.hidden = false;
+    }
+
+    var cv = $('#ap-cv');
+    var err = $('#cvError');
+    form.addEventListener('submit', function (e) {
+      if (cv && cv.files && cv.files.length && cv.files[0].size > 10 * 1024 * 1024) {
+        e.preventDefault();
+        if (err) err.hidden = false;
+        cv.focus();
+        return;
+      }
+      if (err) err.hidden = true;
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = lang === 'en' ? 'Sending…' : 'بيتبعت…'; }
+    });
+  }
+
   /* ---------- chrome ---------- */
   var navToggle = $('#navToggle');
   if (navToggle) navToggle.addEventListener('click', function () {
@@ -548,6 +697,7 @@
   if (ctaWa) ctaWa.href = 'index.html#request';
 
   applyLang(lang, true);
+  setupApplyForm();
   load();
 })();
 </script>
