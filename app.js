@@ -178,7 +178,7 @@
     var heroWa = $('[data-hero-wa]');
     if (heroWa) {
       var heroMsg = lang === 'ar'
-        ? 'مرحبًا وصل للتوظيف، عايز أعدّل سيرتي الذاتية.'
+        ? 'هلا وصل للتوظيف، ودي أعدّل سيرتي الذاتية.'
         : 'Hi Wasl, I would like a CV check.';
       heroWa.setAttribute('href', waLink(heroMsg) || '#request');
     }
@@ -218,7 +218,7 @@
     var hostWa = $('#hostedWa');
     if (hostWa) {
       var msg = lang === 'ar'
-        ? 'مرحبًا وصل للتوظيف، عايز أعدّل سيرتي الذاتية.'
+        ? 'هلا وصل للتوظيف، ودي أعدّل سيرتي الذاتية.'
         : 'Hi Wasl, I would like a CV check.';
       var link = waLink(msg);
       if (link) { hostWa.setAttribute('href', link); hostWa.hidden = false; }
@@ -325,7 +325,7 @@
 
   function planInfo(value) {
     if (!value || value === '0') {
-      return { name: t('req.pkgAny', 'مش متأكد، قولّي إنت') };
+      return { name: t('req.pkgAny', 'مو متأكد، قولّي أنت') };
     }
     var name = pkgName(value);
     if (!name) {
@@ -357,7 +357,7 @@
       ad: lang === 'ar' ? 'إعلان الوظيفة' : 'Job ad',
       cv: lang === 'ar' ? 'نص السيرة' : 'CV text',
       notes: lang === 'ar' ? 'ملاحظات' : 'Notes',
-      next: lang === 'ar' ? 'هبعت ملف السيرة في المحادثة بعد الرسالة دي.' : 'I will send the CV file in this chat after this message.',
+      next: lang === 'ar' ? 'أرسل ملف السيرة في المحادثة بعد هالرسالة.' : 'I will send the CV file in this chat after this message.',
       steps: lang === 'ar' ? 'الخطوات: تأكيد النطاق → التسليم خلال' : 'Next: confirm scope → delivery within'
     };
     var info = planInfo(fieldValue('plan'));
@@ -441,7 +441,7 @@
     var text = resultText ? resultText.value : '';
     var done = function () {
       var old = copyBtn.textContent;
-      copyBtn.textContent = lang === 'ar' ? 'اتنسخت ✓' : 'Copied ✓';
+      copyBtn.textContent = lang === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
       setTimeout(function () { copyBtn.textContent = old; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
